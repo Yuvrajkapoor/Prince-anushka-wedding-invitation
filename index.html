@@ -57,7 +57,9 @@ header .scene{background-image:var(--couple)}
 .ganmark{width:8.6cqw;aspect-ratio:53/65;margin-inline:auto;background:#793c2d;mask:var(--bless) center/contain no-repeat;-webkit-mask:var(--bless) center/contain no-repeat}
 .sacred{font-size:4.35cqw;margin:1.6cqw auto 3.1cqw;color:#78422d}
 .names{font-weight:500;letter-spacing:-.055em;white-space:nowrap;font-size:12.45cqw;line-height:1.08}
-.names i{font-family:var(--ink);font-style:normal;font-size:1.105em;letter-spacing:0;font-weight:400;color:#8a294a;margin-left:1cqw}
+.titlelock .names{display:flex;align-items:center;justify-content:center;gap:2.2cqw}
+.titlelock .names i{font:400 12.65cqw/1.12 'Pinyon',var(--ink);letter-spacing:0;color:#8a294a}
+.titlelock .names em{margin:0 .6cqw}
 .names em{display:inline-block;font-family:var(--ink);font-style:normal;font-size:6.1cqw;color:#916334;letter-spacing:0;margin:0 1.4cqw;vertical-align:.19em}
 .title-date{display:flex;align-items:center;justify-content:center;gap:2cqw;font-size:4.25cqw;line-height:1.32;margin-top:2.6cqw;letter-spacing:.02em}
 .title-date b{font-size:2.8cqw;font-weight:400;color:#9e6432}
@@ -83,8 +85,51 @@ header .scene{background-image:var(--couple)}
 .out .arc,.out .lotus-label,.out .kicker{opacity:0;transition:opacity .3s;animation:none}
 #glow{position:absolute;z-index:4;inset:0;background:radial-gradient(ellipse at 50% 77%,#fffdf1 10%,#ffe1b8 48%,#fff6ec77 98%);opacity:0;pointer-events:none}
 #glow.shine{animation:shine 1.65s ease-in-out forwards}
-#glow.pearl-gold{z-index:6;background:radial-gradient(ellipse at 50% 61%,#fffdf6 0%,#fff1c7 29%,#ffdc88 64%,#eeb65f 100%);animation:goldLight 1.17s ease-in-out both}
+/* The pearl opens into a bloom of light. Each layer moves as a whole. */
+#glow:not(.pearl-gold)>*{display:none}
+#glow.pearl-gold{z-index:6;background:none;opacity:1;overflow:hidden}
+.pearl-gold:before{content:"";position:absolute;inset:0;
+ background:radial-gradient(ellipse farthest-corner at 50% 50%,#fffde7 2%,#ffe7a2 28%,#efaf4d 56%,#b96326 81%,#713219);
+ animation:goldLight 1.18s ease-in-out both}
 @keyframes goldLight{0%,100%{opacity:0}23%,44%{opacity:1}}
+body:not(.water) #cover:not(.sweep) #puja.on{transition:none}
+.aura{position:absolute;inset:0;animation:haloRise 1.34s cubic-bezier(.38,0,.27,1) both}
+@keyframes haloRise{from{transform:translateY(var(--from-knot,0%))}to{transform:translateY(-15%)}}
+.aura:before,.aura:after{content:"";position:absolute;inset:-10%;pointer-events:none}
+.aura:before{
+ background:repeating-conic-gradient(from -5deg,transparent 0deg,#fff9ba91 1deg,transparent 2deg,#ffec9b24 4deg,
+   #fff6ce95 6deg,transparent 9deg,#fff0aa22 10deg,#fff8c748 13deg,transparent 16deg,#fff4bf87 17deg,transparent 18deg);
+ mask-image:radial-gradient(ellipse,#000 0%,#000a 42%,transparent 71%);
+ -webkit-mask-image:radial-gradient(ellipse,#000 0%,#000a 42%,transparent 71%);
+ animation:goldRays 1.25s ease-out both}
+@keyframes goldRays{
+ 0%{transform:scale(.18) rotate(-8deg);opacity:0}
+ 17%,44%{opacity:1}
+ 100%{transform:scale(1.3) rotate(6deg);opacity:0}
+}
+.aura:after{
+ background:radial-gradient(ellipse 53% 1.55% at center,#fff 1%,#fffde8cd 16%,#fff3ba54 51%,transparent 86%),
+ radial-gradient(circle at center,#fff 0 4%,#fffef3 8%,#fffae1cd 14%,#fff1af75 22%,transparent 43%);
+ animation:knotLight 1.05s ease-out both}
+@keyframes knotLight{from{opacity:.45;transform:scale(.035)}22%,49%{opacity:1}to{opacity:0;transform:scale(1.35)}}
+.lightLotus{position:absolute;inset:0;width:100%;margin:auto;overflow:visible;animation:unfoldGold 1.15s cubic-bezier(.15,.67,.25,1) both}
+@keyframes unfoldGold{
+ 0%{opacity:0;transform:scale(.12) rotate(-12deg)}
+ 22%,46%{opacity:.96}
+ 100%{opacity:0;transform:scale(1.28) rotate(9deg)}
+}
+.goldDust{position:absolute;width:100%;height:100%;inset:0;overflow:visible;animation:floatGold 1.68s ease-out both}
+.goldDust.far{animation-name:driftGold;animation-duration:1.84s}
+@keyframes floatGold{
+ from{transform:translateY(4%) scale(.52);opacity:0}
+ 23%,39%{opacity:1}
+ to{transform:translateY(-6%) scale(1.24);opacity:0}
+}
+@keyframes driftGold{
+ from{transform:translateY(5%) scale(.84);opacity:0}
+ 22%,45%{opacity:.86}
+ to{transform:translateY(-5%) scale(1.02);opacity:0}
+}
 @keyframes shine{0%,100%{opacity:0}46%{opacity:.96}}
 #puja.on{opacity:1;pointer-events:auto}
 #puja.on .scene{animation:devotion 5s var(--ease) both}
@@ -310,8 +355,8 @@ body.locked .cover,.shell{box-shadow:0 0 0 1px #c69461,0 0 0 4px #f8ecc8a0,0 0 0
 #pearlPage .ganmark{background:#814665;width:8.55cqw}
 #pearlPage .sacred{font-size:4.54cqw;margin:1.8cqw auto 5cqw;color:#643553}
 #pearlPage .names{font-weight:500;font-size:12.8cqw;letter-spacing:-.047em;line-height:1.15}
-#pearlPage .names i{font:400 14.8cqw/1 'Pinyon',var(--ink);color:#822c64;margin-left:.5cqw}
-#pearlPage .names em{color:#96526a;margin:0 1cqw;vertical-align:.22em}
+#pearlPage .names i{color:#822c64}
+#pearlPage .names em{color:#96526a}
 #pearlPage .title-date{font-size:4.8cqw;margin-top:3.35cqw;letter-spacing:.017em}
 #pearlPage .title-date b{color:#8e4274}
 .sacred{display:flex;gap:1.8cqw;align-items:center;justify-content:center}
@@ -335,6 +380,7 @@ body.locked .cover,.shell{box-shadow:0 0 0 1px #c69461,0 0 0 4px #f8ecc8a0,0 0 0
 #introTools button:after{content:"";position:absolute;inset:-7px -4px}
 #introTools button:hover{background:#fff}
 #introTools.in-flight #switchIntro{visibility:hidden}
+body:not(.water) #introTools.in-flight{opacity:0;visibility:hidden;transition:opacity .15s,visibility .15s}
 #pearlPage.pulling{pointer-events:none}
 #pearlPage.pulling #pull{translate:0 12%;opacity:0;transition:translate .55s var(--ease),opacity .45s ease}
 #pearlPage.pulling .pull-hint{opacity:0}
@@ -349,7 +395,6 @@ body.locked .cover,.shell{box-shadow:0 0 0 1px #c69461,0 0 0 4px #f8ecc8a0,0 0 0
 #pond .lotus-label{font:italic 6.2cqw/1.15 var(--face);margin-top:2.8cqw}
 #pond .lotus-link .kicker{font-size:max(11px,2.85cqw);letter-spacing:.09em;margin-top:1.15cqw}
 #pond .titlelock{top:8.25%}
-#pond .names i,header .names i{font:400 14.1cqw/1 'Pinyon',var(--ink)}
 #pond .title-date,header .title-date{font-size:4.6cqw}
 #pond .arc{opacity:.7}
 #pond .scene:after,#puja .scene:after{position:absolute;inset:66% -8% 0;content:"";pointer-events:none;background:radial-gradient(ellipse at center,#ffefd567 1%,transparent 82%) center center / 6% .65cqw repeat-x;animation:waterline 4.2s ease-in-out infinite;mask-image:linear-gradient(90deg,transparent,#000 35%,#000 60%,transparent)}
@@ -400,14 +445,14 @@ header .titlelock .title-date{margin-top:3cqw}
 #pearlPage .blossoms.upper{width:50cqw;left:-16.8cqw;top:-8.4cqw}
 #pearlPage .blossoms.upper.right{left:auto;right:-16.8cqw}
 #pearlPage .names{font-size:12.45cqw;line-height:1.12}
-#pearlPage .names i{font-size:14cqw}
+#pearlPage .names i{font-size:12.85cqw}
 #pearlPage .title-date{margin-top:2.5cqw}
 #pearlPage .brocade{bottom:-9.7cqw}
 #pearlPage .blossoms.centre{bottom:-35cqw}
 #pearlPage .pull-hint{top:68.6%}
 #pearlPage .pull-hint svg{margin-top:.5cqw}
 #pond .names{font-size:11.85cqw}
-#pond .names i{font-size:13cqw}
+#pond .names i{font-size:11.65cqw}
 #pond .titlelock{top:8.1%}
 #pond .title-date{margin-top:2.4cqw}
 #introTools button:focus-visible{outline-color:#601a45}
@@ -491,7 +536,7 @@ header .titlelock .title-date{margin-top:3cqw}
   #pearlPage .ganmark{width:6.35cqw}
   #pearlPage .sacred{font-size:4.1cqw;margin-block:1cqw .9cqw}
   #pearlPage .names{font-size:10.5cqw}
-  #pearlPage .names i{font-size:12.25cqw}
+  #pearlPage .names i{font-size:11.85cqw}
   #pearlPage .title-date{font-size:4.3cqw;margin-top:1.6cqw}
   #pearlPage .brocade{width:46cqw;left:27cqw;bottom:-8cqw}
   #pearlPage .blossoms.lower{bottom:-17cqw}
@@ -635,6 +680,37 @@ footer .title-date{margin-top:1.8cqw}
  @keyframes openFlourish{from{transform:scaleX(0);opacity:0}to{transform:none;opacity:.92}}
 }
 
+/* Reserve the signature's space so its arrival cannot move the page. */
+#endMark{position:absolute;bottom:0;left:50%;width:1px;height:3px;pointer-events:none}
+.byline{margin:5cqw auto 1cqw;visibility:hidden}
+#endMark.show ~ .byline{visibility:visible}
+.byline small{display:flex;justify-content:center;align-items:center;gap:3cqw;
+ font:400 max(11px,2.95cqw)/1.5 var(--label);letter-spacing:.21em;text-transform:uppercase;color:#77403f}
+.byline small:before,.byline small:after{content:"";width:13cqw;height:1px;background:linear-gradient(90deg,transparent,#ba7a39)}
+.byline small:after{transform:scaleX(-1)}
+.byline strong{display:block;margin:1.8cqw 0 0;font:400 11.6cqw/1.3 var(--ink);color:#85214a}
+.byline svg{width:55cqw;margin:-1.4cqw auto 0;overflow:visible}
+.byline .nib{transform-origin:208px 5px;fill:#b87a31}
+@media(prefers-reduced-motion:no-preference){
+ /* A direct jump to the very bottom should also bring in the peacocks. */
+ footer.show #endMark.show ~ .art{animation-delay:0s}
+ #endMark.show ~ .byline small{animation:emerge .72s var(--ease) both}
+ #endMark.show ~ .byline strong{animation:writeCredit 1.5s .28s cubic-bezier(.41,.09,.22,.99) both}
+ #endMark.show ~ .byline .stroke{stroke-dasharray:1;animation:drawLine .92s 1.24s ease-in-out both}
+ #endMark.show ~ .byline .nib{animation:gild .92s 2.02s var(--ease) both}
+ @keyframes writeCredit{
+  from{clip-path:inset(-35% 90% -35% 0);opacity:0;transform:translateY(.09em)}
+  26%{opacity:1}
+  to{clip-path:inset(-35% 0 -35% 0);opacity:1;transform:none}
+ }
+ @keyframes drawLine{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes gild{
+  from{opacity:0;transform:rotate(-45deg) scale(0)}
+  36%{opacity:1;transform:rotate(8deg) scale(1.7);fill:#ffcf68}
+  to{opacity:1;transform:none}
+ }
+}
+
 </style>
 </head>
 <body class="locked">
@@ -741,7 +817,7 @@ footer .title-date{margin-top:1.8cqw}
   <div class="titlelock">
     <div class="ganmark" aria-hidden="true"></div>
     <p class="sacred" lang="hi">शुभ विवाह</p>
-    <h1 class="names">Prince <em>&amp;</em> <i>Anushka</i></h1>
+    <h1 class="names"><i>Prince</i> <em>&amp;</em> <i>Anushka</i></h1>
     <p class="title-date">11 February 2027 <b>✦</b> New Delhi</p>
   </div>
   <button id="pull" aria-label="Pull the pearl pendant down or tap the bow to open" type="button">
@@ -778,7 +854,7 @@ footer .title-date{margin-top:1.8cqw}
     <div class="titlelock">
       <div class="ganmark" aria-hidden="true"></div>
       <p class="sacred" lang="hi">शुभ विवाह</p>
-      <h1 class="names">Prince <em>&amp;</em> <i>Anushka</i></h1>
+      <h1 class="names"><i>Prince</i> <em>&amp;</em> <i>Anushka</i></h1>
       <p class="title-date">11 February 2027 <b>✦</b> New Delhi</p>
     </div>
     <button type="button" id="start" class="lotus-link" aria-label="Tap or turn the lotus to open the invitation">
@@ -817,7 +893,44 @@ footer .title-date{margin-top:1.8cqw}
       <span>Swipe up to lift the curtain</span>
     </button>
   </div>
-  <div id="glow"></div>
+  <div id="glow" aria-hidden="true">
+    <div class="aura">
+      <svg class="lightLotus" viewBox="-200 -200 400 400" fill="none">
+        <defs>
+          <linearGradient id="lightSilk" x1="0" y1="1" x2=".3" y2="0">
+            <stop stop-color="#fff7ca" stop-opacity="0"/><stop offset=".69" stop-color="#fffadb" stop-opacity=".24"/>
+            <stop offset="1" stop-color="#fffef7" stop-opacity=".79"/>
+          </linearGradient>
+          <g id="auraPetal" stroke-linecap="round">
+            <path d="M0-24C-11-61-46-85-17-124Q-4-139 0-160Q4-139 17-124C46-85 11-61 0-24Z" fill="url(#lightSilk)" stroke="#fffee4" stroke-width="1.4"/>
+            <path d="M0-48C-5-78-35-91 0-139C35-91 5-78 0-48Z" stroke="#da882f" stroke-opacity=".58"/>
+            <path d="M0-62C-7-92-18-88 0-124C18-88 7-92 0-62Z" fill="url(#lightSilk)" stroke="#fffdf2"/>
+            <path d="M0-161V-188" stroke="#fffeec" stroke-width="2.7" stroke-dasharray=".1 5"/>
+            <circle cy="-165" r="3" fill="#fffef0" stroke="#d29247" stroke-width=".75"/>
+          </g>
+          <g id="petalQuarter">
+            <use href="#auraPetal"/><use href="#auraPetal" transform="rotate(22.5)"/>
+            <use href="#auraPetal" transform="rotate(45)"/><use href="#auraPetal" transform="rotate(67.5)"/>
+          </g>
+          <g id="petalCircle">
+            <use href="#petalQuarter"/><use href="#petalQuarter" transform="rotate(90)"/>
+            <use href="#petalQuarter" transform="rotate(180)"/><use href="#petalQuarter" transform="rotate(270)"/>
+          </g>
+        </defs>
+        <circle r="162" stroke="#fff9cf" stroke-width="1" opacity=".64"/>
+        <circle r="157" stroke="#fffeed" stroke-width="2" stroke-dasharray=".2 6" stroke-linecap="round"/>
+        <use href="#petalCircle"/><use href="#petalCircle" transform="rotate(11.25) scale(.69)"/>
+      </svg>
+    </div>
+    <svg class="goldDust far" viewBox="0 0 400 820" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="sparkMist"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".24" stop-color="#fff4b8" stop-opacity=".76"/><stop offset="1" stop-color="#ffdf85" stop-opacity="0"/></radialGradient>
+        <g id="lightStar"><circle r="19" fill="url(#sparkMist)"/><path d="M0-12Q.55-.9 8 0Q.55.9 0 12Q-.55.9-8 0Q-.55-.9 0-12" fill="#fffef4"/></g>
+      </defs>
+      <g id="softDust"></g>
+    </svg>
+    <svg class="goldDust" viewBox="0 0 400 820" preserveAspectRatio="xMidYMid slice"><g id="brightDust"></g></svg>
+  </div>
   <canvas id="stars" class="canvas" aria-hidden="true"></canvas>
   <div id="introTools">
     <button id="switchIntro" type="button" aria-label="Switch to the swan opening">Swan opening</button>
@@ -858,7 +971,7 @@ footer .title-date{margin-top:1.8cqw}
     <div class="titlelock">
       <div class="ganmark" aria-hidden="true"></div>
       <p class="sacred" lang="hi">॥ श्री गणेशाय नमः ॥</p>
-      <h1 class="names">Prince <em>&amp;</em> <i>Anushka</i></h1>
+      <h1 class="names"><i>Prince</i> <em>&amp;</em> <i>Anushka</i></h1>
       <p class="title-date">11 February 2027 <b>✦</b> New Delhi</p>
     </div>
     <a href="#date" class="open-hint">Scroll to celebrate <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M3 4l9 8 9-8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
@@ -952,6 +1065,7 @@ footer .title-date{margin-top:1.8cqw}
     <button type="button" id="fold" class="replay-link" aria-controls="letter" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#redo"/></svg>Close card</button>
   </section>
   <footer class="watch">
+    <span class="watch" id="endMark" aria-hidden="true"></span>
     <svg class="bow" viewBox="-183 -94 366 320" aria-hidden="true">
       <use href="#tailSide"/><use href="#tailSide" transform="scale(-1 1)"/>
       <use href="#loopSide"/><use href="#loopSide" transform="scale(-1 1)"/>
@@ -963,6 +1077,12 @@ footer .title-date{margin-top:1.8cqw}
     <svg class="flourish" viewBox="0 0 180 22" aria-hidden="true"><use href="#orn"/></svg>
     <p class="wish">With best compliments from<strong>The Kapoor Family</strong>Relatives &amp; Friends</p>
     <span class="art"></span>
+    <p class="byline"><small>Website created by</small> <strong>Yuvraj Kapoor</strong>
+      <svg viewBox="0 0 220 23" aria-hidden="true">
+        <path class="stroke" pathLength="1" d="M7 15C48 1 164 8 157 15C151 22 90 17 97 13C103 9 161 5 201 5" fill="none" stroke="#bd823c" stroke-width="1.25" stroke-linecap="round"/>
+        <path class="nib" d="M208-3Q209 4 214 5Q209 6 208 13Q207 6 202 5Q207 4 208-3"/>
+      </svg>
+    </p>
     <button class="replay-link" type="button" id="restart"><svg viewBox="0 0 24 24"><use href="#redo"/></svg>Back to the beginning</button>
   </footer>
 </main>
@@ -1018,6 +1138,20 @@ const icon = (id,w=24,h=24) => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">
 const flourish = '<svg viewBox="0 0 180 22" class="flourish" aria-hidden="true"><use href="#orn"/></svg>';
 function arrayOf(n,fn){return Array.from({length:n},(_,i)=>fn(i)).join('')}
 $('whorls').innerHTML = [1,.77,.52].map((s,i)=>`<g transform="rotate(${i*16}) scale(${s})">${arrayOf(i===2?8:12,n=>`<use href="#singlePetal" transform="rotate(${n*(i===2?45:30)})"/>`)}</g>`).join('');
+
+// Prepare the glints before the gesture so the pull can respond immediately.
+if(!reduced){
+  $('softDust').innerHTML=arrayOf(94,i=>{
+    const x=(i*107.315+53*Math.cos(i*2.67))%400,y=(i*257.63+61*Math.sin(i*1.43))%820;
+    const r=i%5===0?11+(i%13):3+i%5;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#sparkMist)" opacity="${i%5===0 ? .54 : .84}"/>`;
+  });
+  $('brightDust').innerHTML=arrayOf(152,i=>{
+    const x=(i*163.53+17+34*Math.sin(i*2.37))%400,y=(i*97.1+58+41*Math.cos(i*1.72))%820;
+    if(i%7===0)return `<use href="#lightStar" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(.36+i%10*.075).toFixed(2)})"/>`;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i%4===0?1.8:.94}" fill="#fffde3"/>`;
+  });
+}
 
 /* Two entrances with a common curtain and a single scrollable invitation. */
 const clamp=(n,lo=0,hi=1)=>Math.max(lo,Math.min(hi,n));
@@ -1099,8 +1233,17 @@ function showBlessing(water){
   const from=water?$('pond'):$('pearlPage');
   $('introTools').classList.add('in-flight');
   if(water||reduced)$('puja').classList.add('on');
-  if(!reduced)$('glow').classList.add(water?'shine':'pearl-gold');
-  if(!reduced)burst(water?$('lotus'):$('pull'));
+  if(!reduced){
+    if(water)burst($('lotus'));
+    else{
+      fx=[];
+      // Start exactly on the knot for a tap, partial tug or full pull.
+      const knot=$('fastener').getBoundingClientRect(),cover=$('cover').getBoundingClientRect();
+      const offset=(knot.top+knot.height/2-cover.top)/cover.height-.5;
+      $('glow').style.setProperty('--from-knot',(offset*100)+'%');
+    }
+    $('glow').classList.add(water?'shine':'pearl-gold');
+  }
   from.classList.add(water?'out':'pulling');
   from.inert=true;
   const ready=()=>{
@@ -1363,7 +1506,7 @@ window.addEventListener('resize',()=>{if(heartMove)heartMove.cancel()},{passive:
 /* Scroll choreography and optional replays. */
 let observer;
 function watchItems(){
-  if(!('IntersectionObserver' in window)||reduced){
+  if(!('IntersectionObserver' in window)){
     all('.watch').forEach(el=>el.classList.add('show'));return;
   }
   const observeGroup=(nodes,portion)=>{
@@ -1373,7 +1516,7 @@ function watchItems(){
         if(change.isIntersecting){
           el.classList.add('show');
           if(el.classList.contains('calendar'))travelToEleventh();
-          if(el.matches('.venue,.calendar,.reveal,footer,.names'))group.unobserve(el);
+          if(el.matches('.venue,.calendar,.reveal,footer,.names,#endMark'))group.unobserve(el);
         }else if(change.boundingClientRect.top>=innerHeight*portion-1||change.boundingClientRect.bottom<0){
           el.classList.remove('show');
         }
@@ -1382,8 +1525,15 @@ function watchItems(){
     nodes.forEach(el=>group.observe(el));
     return group;
   };
+  const finish=observeGroup([$('endMark')],1);
+  if(reduced){
+    all('.watch:not(#endMark)').forEach(el=>el.classList.add('show'));
+    observer=finish;
+    return;
+  }
   const groups=[
-    observeGroup(all('.watch:not(.calendar,.event,.hanging,footer)'),.86),
+    finish,
+    observeGroup(all('.watch:not(.calendar,.event,.hanging,footer,#endMark)'),.86),
     observeGroup(all('.calendar,footer'),.68),
     observeGroup(all('.event,.hanging'),.59)
   ];
